@@ -29,6 +29,13 @@ public class Course {
     public String getInstructorId() { return instructorId; }
 
     public List<Session> createSessions() {
-        return new ArrayList<>();
+        List<Session> sessions = new ArrayList<>();
+        if (theoryHours > 0) {
+            sessions.add(new Session(code, 'T', theoryHours, students, "Classroom", year));
+        }
+        if (labHours > 0) {
+            sessions.add(new Session(code, 'L', labHours, students, "Laboratory", year));
+        }
+        return sessions;
     }
 }

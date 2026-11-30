@@ -18,9 +18,7 @@ public class Room {
     public String getType() { return type; }
     public int getCapacity() { return capacity; }
 
-    public boolean isAvailable(TimeSlot slot) {
-        return true;
-    }
+    public boolean isAvailable(TimeSlot slot) { return true; }
 
     public boolean hasCapacityFor(Session s) {
         return capacity >= s.getExpectedStudents();
@@ -32,5 +30,13 @@ public class Room {
 
     public boolean isSuitableFor(Session s) {
         return hasCapacityFor(s) && matchesType(s);
+    }
+
+    public void addUnavailableSlot(TimeSlot slot) {
+        this.unavailableSlots.add(slot);
+    }
+
+    public List<TimeSlot> getUnavailableSlots() {
+        return unavailableSlots;
     }
 }

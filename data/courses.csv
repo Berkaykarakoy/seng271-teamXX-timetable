@@ -1,0 +1,5 @@
+code,title,year,students,theoryHours,labHours,instructorId
+SENG101,Intro to Programming,1,60,3,2,INS01
+SENG201,Data Structures,2,55,3,2,INS02
+SENG271,Software Project I,2,45,2,2,INS01
+SENG301,Operating Systems,3,50,3,0,INS03

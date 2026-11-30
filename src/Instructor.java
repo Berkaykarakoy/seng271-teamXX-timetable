@@ -17,11 +17,14 @@ public class Instructor {
     public String getId() { return id; }
     public String getName() { return name; }
 
-    public boolean isAvailable(TimeSlot slot) {
-        return true;
+    public boolean isAvailable(TimeSlot slot) { return true; }
+    public boolean prefers(TimeSlot slot) { return true; }
+
+    public void addUnavailableSlot(TimeSlot slot) {
+        this.unavailableSlots.add(slot);
     }
 
-    public boolean prefers(TimeSlot slot) {
-        return true;
+    public List<TimeSlot> getUnavailableSlots() {
+        return unavailableSlots;
     }
 }
