@@ -2,11 +2,9 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-
         Scanner in = new Scanner(System.in);
         Scheduler scheduler = new Scheduler();
         int choice = -1;
-
 
         while (choice != 0) {
             printMenu();
@@ -21,12 +19,25 @@ public class Main {
             switch (choice) {
                 case 1 -> scheduler.loadData();
                 case 2 -> scheduler.generateTimetable();
-                case 3 -> System.out.println("View timetable by year group: not implemented yet.");
-                case 4 -> System.out.println("View all scheduled sessions: not implemented yet.");
+                case 3 -> {
+                    System.out.print("Enter year group (1-4): ");
+                    String yearInput = in.nextLine().trim();
+                    try {
+                        int year = Integer.parseInt(yearInput);
+                        if (year < 1 || year > 4) {
+                            System.out.println("Please enter a year between 1 and 4.");
+                        } else {
+                            TimetablePrinter.printTimetableForYear(scheduler.getTimetable(), year);
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid year number.");
+                    }
+                }
+                case 4 -> TimetablePrinter.printAllScheduledSessions(scheduler.getTimetable());
                 case 5 -> scheduler.printUnscheduledReport();
-                case 6 -> System.out.println("Modify / remove an assignment: not implemented yet.");
-                case 7 -> System.out.println("Generate classroom request email: not implemented yet.");
-                case 8 -> System.out.println("Save timetable to file: not implemented yet.");
+                case 6 -> System.out.println("Modify / remove an assignment: planned for code-v5.");
+                case 7 -> System.out.println("Generate classroom request email: planned for code-v6.");
+                case 8 -> System.out.println("Save timetable to file: planned for code-v6.");
                 case 0 -> System.out.println("Goodbye!");
                 default -> System.out.println("Unknown option: " + choice);
             }
