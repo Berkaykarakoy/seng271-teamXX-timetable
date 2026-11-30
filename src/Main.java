@@ -20,10 +20,10 @@ public class Main {
 
             switch (choice) {
                 case 1 -> scheduler.loadData();
-                case 2 -> System.out.println("Generate timetable automatically: not implemented yet.");
+                case 2 -> scheduler.generateTimetable();
                 case 3 -> System.out.println("View timetable by year group: not implemented yet.");
                 case 4 -> System.out.println("View all scheduled sessions: not implemented yet.");
-                case 5 -> System.out.println("View unscheduled sessions and warnings: not implemented yet.");
+                case 5 -> scheduler.printUnscheduledReport();
                 case 6 -> System.out.println("Modify / remove an assignment: not implemented yet.");
                 case 7 -> System.out.println("Generate classroom request email: not implemented yet.");
                 case 8 -> System.out.println("Save timetable to file: not implemented yet.");
