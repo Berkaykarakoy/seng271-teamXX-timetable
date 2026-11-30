@@ -2,8 +2,11 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+
         Scanner in = new Scanner(System.in);
+        Scheduler scheduler = new Scheduler();
         int choice = -1;
+
 
         while (choice != 0) {
             printMenu();
@@ -16,7 +19,7 @@ public class Main {
             }
 
             switch (choice) {
-                case 1 -> System.out.println("Load input data: not implemented yet.");
+                case 1 -> scheduler.loadData();
                 case 2 -> System.out.println("Generate timetable automatically: not implemented yet.");
                 case 3 -> System.out.println("View timetable by year group: not implemented yet.");
                 case 4 -> System.out.println("View all scheduled sessions: not implemented yet.");
