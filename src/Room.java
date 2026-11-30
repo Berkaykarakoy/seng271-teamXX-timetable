@@ -18,7 +18,14 @@ public class Room {
     public String getType() { return type; }
     public int getCapacity() { return capacity; }
 
-    public boolean isAvailable(TimeSlot slot) { return true; }
+    public boolean isAvailable(TimeSlot slot) {
+        for (TimeSlot unavailable : unavailableSlots) {
+            if (unavailable.overlapsWith(slot)) {
+                return false;
+            }
+        }
+        return true;
+    }
 
     public boolean hasCapacityFor(Session s) {
         return capacity >= s.getExpectedStudents();

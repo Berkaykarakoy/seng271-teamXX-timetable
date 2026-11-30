@@ -17,7 +17,14 @@ public class Instructor {
     public String getId() { return id; }
     public String getName() { return name; }
 
-    public boolean isAvailable(TimeSlot slot) { return true; }
+    public boolean isAvailable(TimeSlot slot) {
+        for (TimeSlot unavailable : unavailableSlots) {
+            if (unavailable.overlapsWith(slot)) {
+                return false;
+            }
+        }
+        return true;
+    }
     public boolean prefers(TimeSlot slot) { return true; }
 
     public void addUnavailableSlot(TimeSlot slot) {
