@@ -10,6 +10,9 @@
 | TC-03 | FR-03 | Inspect session count after Option 1 (`SENG101` has 3T+2L) | Splits course into separate `SENG101-T` (Classroom) and `SENG101-L` (Laboratory) sessions | PASS |
 | TC-04 | FR-04 | Run Option 2 after loading valid data | All 7 sessions are scheduled without any hard constraint violations | PASS |
 | TC-05 | FR-05 | Temporarily set a course's student count to `500`, run Option 1 → 2 → 5 | Session appears in Option 5 report with `NO ROOM` reason | PASS |
+| TC-06 | FR-06 | Use Option 6 to move `SENG101-T` to an invalid room (`LAB1`), then to a valid slot/room | Rejects invalid move with `[CONFLICT]` and applies valid move with `[SUCCESS]` | PASS |
+| TC-07 | FR-07 | Remove a session via Option 6 (or exceed capacity) and run Option 7 | Prints formatted classroom request email and saves `output/classroom_request_email.txt` | PASS |
+| TC-08 | FR-08 | Run Option 8 after generating timetable | Exports `output/timetable_all.txt` and `output/timetable_all.csv` cleanly | PASS |
 | TC-09 | HC-01 | Schedule two courses taught by `INS01` (`SENG101`, `SENG271`) and check Option 4 | `INS01` has no overlapping time slots | PASS |
 | TC-10 | HC-02 | Run Option 4 and check room assignments across all slots | No room hosts two sessions at the same day and hour | PASS |
 | TC-11 | HC-03 | Run Option 3 for Year 2 (`SENG201` and `SENG271`) | Year 2 courses do not overlap on the weekly 5x8 grid | PASS |

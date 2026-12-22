@@ -1,0 +1,14 @@
+To: Faculty Dean's Office / Classroom Allocation Unit
+From: Software Engineering Department
+Subject: Additional Classroom / Laboratory Request for Weekly Timetable
+
+Dear Sir/Madam,
+
+During the automatic scheduling of the Software Engineering Department courses, the following session(s) could not be assigned due to room capacity, room type, or slot constraints:
+
+1. SENG101-L | Year 1 | Required Type: Laboratory | Min Capacity: 60 | Duration: 2 consecutive hours
+
+Could you please allocate suitable room(s) within working hours (Monday-Friday, 09:00-17:00) for the session(s) listed above?
+
+Best regards,
+Software Engineering Department Timetable Committee

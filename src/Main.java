@@ -64,8 +64,8 @@ public class Main {
                         System.out.println("Cancelled.");
                     }
                 }
-                case 7 -> System.out.println("Generate classroom request email: planned for code-v6.");
-                case 8 -> System.out.println("Save timetable to file: planned for code-v6.");
+                case 7 -> ReportGenerator.generateClassroomRequestEmail(scheduler.getUnscheduled());
+                case 8 -> ReportGenerator.saveTimetableToFiles(scheduler.getTimetable(), scheduler.getUnscheduled());
                 case 0 -> System.out.println("Goodbye!");
                 default -> System.out.println("Unknown option: " + choice);
             }
