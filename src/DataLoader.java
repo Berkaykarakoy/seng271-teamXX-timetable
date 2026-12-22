@@ -135,6 +135,12 @@ public class DataLoader {
                         }
                     } else if (type.equals("FIXED_TIME")) {
                         fixedRequests.add(line.trim());
+                    } else if (type.equals("INSTRUCTOR_PREFERENCE")) {
+                        for (Instructor ins : instructors) {
+                            if (ins.getId().equalsIgnoreCase(targetId)) {
+                                ins.addPreference(day);
+                            }
+                        }
                     } else {
                         System.out.println("[WARNING] constraints.txt line " + lineNum + " skipped (unknown type: " + type + ").");
                     }

@@ -25,7 +25,25 @@ public class Instructor {
         }
         return true;
     }
-    public boolean prefers(TimeSlot slot) { return true; }
+    public void addPreference(String preference) {
+        this.preferences.add(preference.toUpperCase());
+    }
+
+    public boolean prefers(TimeSlot slot) {
+        if (preferences.isEmpty()) return false;
+        for (String pref : preferences) {
+            if (pref.equals("MORNING") && slot.getStartHour() < 12) {
+                return true;
+            }
+            if (pref.equals("AFTERNOON") && slot.getStartHour() >= 12) {
+                return true;
+            }
+            if (pref.equalsIgnoreCase(slot.getDay())) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     public void addUnavailableSlot(TimeSlot slot) {
         this.unavailableSlots.add(slot);
