@@ -35,7 +35,35 @@ public class Main {
                 }
                 case 4 -> TimetablePrinter.printAllScheduledSessions(scheduler.getTimetable());
                 case 5 -> scheduler.printUnscheduledReport();
-                case 6 -> System.out.println("Modify / remove an assignment: planned for code-v5.");
+                case 6 -> {
+                    System.out.println("\n--- Modify / Remove Assignment ---");
+                    System.out.println("1. Move a session to a new time/room");
+                    System.out.println("2. Remove a session from timetable");
+                    System.out.print("Choose action (1-2): ");
+                    String sub = in.nextLine().trim();
+
+                    if (sub.equals("1")) {
+                        System.out.print("Enter session name (e.g. SENG101-T): ");
+                        String sName = in.nextLine().trim();
+                        System.out.print("Enter new day (Monday-Friday): ");
+                        String newDay = in.nextLine().trim();
+                        System.out.print("Enter new start hour (9-16): ");
+                        try {
+                            int newStart = Integer.parseInt(in.nextLine().trim());
+                            System.out.print("Enter new room ID (e.g. R101): ");
+                            String newRoom = in.nextLine().trim();
+                            scheduler.modifySessionAssignment(sName, newDay, newStart, newRoom);
+                        } catch (NumberFormatException e) {
+                            System.out.println("[ERROR] Invalid start hour.");
+                        }
+                    } else if (sub.equals("2")) {
+                        System.out.print("Enter session name to remove (e.g. SENG101-T): ");
+                        String sName = in.nextLine().trim();
+                        scheduler.removeSessionAssignment(sName);
+                    } else {
+                        System.out.println("Cancelled.");
+                    }
+                }
                 case 7 -> System.out.println("Generate classroom request email: planned for code-v6.");
                 case 8 -> System.out.println("Save timetable to file: planned for code-v6.");
                 case 0 -> System.out.println("Goodbye!");

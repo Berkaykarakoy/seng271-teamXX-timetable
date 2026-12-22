@@ -128,10 +128,12 @@ public class Scheduler {
 
             String instructorId = getInstructorIdForCourse(session.getCourseCode());
             Instructor instructor = findInstructorById(instructorId);
-            boolean placed = false;
+
+            TimeSlot bestSlot = null;
+            Room bestRoom = null;
+            int bestScore = -1;
 
             for (String day : DAYS) {
-                if (placed) break;
                 for (int startHour = 9; startHour <= 17 - session.getHours(); startHour++) {
                     TimeSlot candidateSlot = new TimeSlot(day, startHour, startHour + session.getHours());
 
@@ -141,14 +143,21 @@ public class Scheduler {
                     if (!timetable.isYearGroupFree(session.getYear(), candidateSlot)) continue;
 
                     Room room = findAvailableRoom(session, candidateSlot);
-                    if (room != null && timetable.assign(session, candidateSlot, room, instructorId)) {
-                        placed = true;
-                        break;
+                    if (room != null) {
+                        int score = evaluateSoftConstraints(session, candidateSlot);
+                        if (score > bestScore) {
+                            bestScore = score;
+                            bestSlot = candidateSlot;
+                            bestRoom = room;
+                        }
                     }
                 }
             }
 
-            if (!placed) {
+            if (bestSlot != null && bestRoom != null
+                    && timetable.assign(session, bestSlot, bestRoom, instructorId)) {
+                // Yerleştirildi
+            } else {
                 recordUnscheduled(session, "CONSTRAINT (no conflict-free slot/room available)");
             }
         }
@@ -226,7 +235,87 @@ public class Scheduler {
         System.out.println("-----------------------------------\n");
     }
 
-    public void evaluateSoftConstraints(Session session, TimeSlot slot) {}
+    public int evaluateSoftConstraints(Session session, TimeSlot slot) {
+        int score = 0;
+        String instructorId = getInstructorIdForCourse(session.getCourseCode());
+        Instructor instructor = findInstructorById(instructorId);
+
+        if (instructor != null && instructor.prefers(slot)) {
+            score += 10; // Hoca tercihine uyan saat
+        }
+        if (slot.getStartHour() >= 10 && slot.getEndHour() <= 16) {
+            score += 2; // Aşırı erken/geç olmayan dengeli saat
+        }
+        return score;
+    }
     public Timetable getTimetable() { return timetable; }
     public List<Session> getUnscheduled() { return unscheduledSessions; }
+
+    public boolean modifySessionAssignment(String sessionName, String newDay, int newStartHour, String newRoomId) {
+        Assignment current = null;
+        for (Assignment a : timetable.getAllAssignments()) {
+            if (a.getSession().getName().equalsIgnoreCase(sessionName)) {
+                current = a;
+                break;
+            }
+        }
+        if (current == null) {
+            System.out.println("[ERROR] Scheduled session not found: " + sessionName);
+            return false;
+        }
+
+        Session session = current.getSession();
+        Room targetRoom = null;
+        for (Room r : rooms) {
+            if (r.getId().equalsIgnoreCase(newRoomId)) {
+                targetRoom = r;
+                break;
+            }
+        }
+        if (targetRoom == null) {
+            System.out.println("[ERROR] Room not found: " + newRoomId);
+            return false;
+        }
+
+        TimeSlot newSlot = new TimeSlot(newDay, newStartHour, newStartHour + session.getHours());
+        if (!newSlot.isWithinWorkingHours()) {
+            System.out.println("[CONFLICT] HC-04 violation: Outside working hours (Mon-Fri 09:00-17:00).");
+            return false;
+        }
+        if (!targetRoom.isSuitableFor(session)) {
+            System.out.println("[CONFLICT] HC-05/HC-06 violation: Room capacity or type mismatch.");
+            return false;
+        }
+        if (!targetRoom.isAvailable(newSlot)) {
+            System.out.println("[CONFLICT] HC-09 violation: Room is unavailable at " + newSlot);
+            return false;
+        }
+
+        Instructor instructor = findInstructorById(current.getInstructorId());
+        if (instructor != null && !instructor.isAvailable(newSlot)) {
+            System.out.println("[CONFLICT] HC-07 violation: Instructor is unavailable at " + newSlot);
+            return false;
+        }
+
+        boolean updated = timetable.modifyAssignment(session, newSlot, targetRoom);
+        if (updated) {
+            System.out.println("[SUCCESS] " + session.getName() + " moved to " + newSlot + " in " + targetRoom.getId());
+        } else {
+            System.out.println("[CONFLICT] HC-01/HC-02/HC-03 violation: Instructor, room, or year group conflict.");
+        }
+        return updated;
+    }
+
+    public boolean removeSessionAssignment(String sessionName) {
+        for (Assignment a : timetable.getAllAssignments()) {
+            if (a.getSession().getName().equalsIgnoreCase(sessionName)) {
+                timetable.remove(a.getSession());
+                recordUnscheduled(a.getSession(), "MANUALLY REMOVED");
+                System.out.println("[SUCCESS] " + sessionName + " removed from timetable.");
+                return true;
+            }
+        }
+        System.out.println("[ERROR] Scheduled session not found: " + sessionName);
+        return false;
+    }
 }
